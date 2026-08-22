@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Palatka Electric LLC | Professional Electrical Contractor</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Space Grotesk & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0B0F19',
+                            card: '#161F30',
+                            electric: '#00D2FF',
+                            amber: '#FFB800',
+                            glow: 'rgba(0, 210, 255, 0.15)'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Scroll Animation Styles */
+        .reveal-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .reveal-element.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Delay utilities for sequential animations */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Custom glow effects */
+        .electric-glow {
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
+        }
+        .electric-text-glow {
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-brand-dark text-slate-100 font-sans antialiased overflow-x-hidden selection:bg-brand-electric selection:text-brand-dark">
+
+    <!-- Scroll Progress Indicator / Storytelling sidebar (hidden on small screens) -->
+    <div class="fixed right-6 top-1/2 -translate-y-1/2 z-50 hidden lg:flex flex-col items-center space-y-4">
+        <span class="text-xs text-slate-500 font-display uppercase tracking-widest rotate-90 translate-y-8 mb-6">Power Grid</span>
+        <div class="w-[2px] h-32 bg-slate-800 relative rounded-full overflow-hidden">
+            <div id="scroll-progress-bar" class="absolute top-0 left-0 w-full bg-brand-electric h-0 transition-all duration-75"></div>
+        </div>
+        <div class="flex flex-col space-y-2 pt-2">
+            <div class="w-2 h-2 rounded-full bg-brand-electric progress-dot transition-all duration-300" data-target="hero"></div>
+            <div class="w-2 h-2 rounded-full bg-slate-700 progress-dot transition-all duration-300" data-target="about"></div>
+            <div class="w-2 h-2 rounded-full bg-slate-700 progress-dot transition-all duration-300" data-target="services"></div>
+            <div class="w-2 h-2 rounded-full bg-slate-700 progress-dot transition-all duration-300" data-target="contact"></div>
+        </div>
+    </div>
+
+    <!-- Header / Navigation -->
+    <header class="fixed top-0 left-0 w-full z-40 bg-brand-dark/80 backdrop-blur-md border-b border-slate-800/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo Area -->
+            <a href="#hero" class="flex items-center space-x-2 group">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-brand-electric to-blue-600 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                    <i class="fa-solid fa-bolt text-brand-dark text-xl"></i>
+                </div>
+                <div>
+                    <span class="font-display font-bold text-lg tracking-tight block">Palatka Electric</span>
+                    <span class="text-xs text-brand-electric tracking-widest uppercase font-semibold -mt-1 block">LLC</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Menu -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                <a href="#hero" class="hover:text-brand-electric transition-colors">Home</a>
+                <a href="#about" class="hover:text-brand-electric transition-colors">Our Story</a>
+                <a href="#services" class="hover:text-brand-electric transition-colors">Services</a>
+                <a href="#contact" class="hover:text-brand-electric transition-colors">Contact Us</a>
+            </nav>
+
+            <!-- CTA Phone Action -->
+            <div class="hidden md:flex items-center space-x-4">
+                <a href="tel:3869164898" class="flex items-center space-x-2 text-sm text-slate-300 hover:text-brand-electric transition-colors">
+                    <span class="bg-brand-card p-2 rounded-full border border-slate-800">
+                        <i class="fa-solid fa-phone text-brand-electric"></i>
+                    </span>
+                    <span class="font-semibold">(386) 916-4898</span>
+                </a>
+                <a href="#contact" class="bg-brand-electric hover:bg-cyan-400 text-brand-dark font-semibold text-xs uppercase tracking-wider py-2.5 px-5 rounded-lg transition-all duration-300 shadow-lg shadow-brand-electric/10 hover:shadow-brand-electric/25">
+                    Get Estimate
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" class="md:hidden flex flex-col justify-between w-6 h-5 focus:outline-none" aria-label="Toggle Menu">
+                <span class="w-full h-0.5 bg-slate-300 rounded transition-all duration-300 origin-left"></span>
+                <span class="w-full h-0.5 bg-slate-300 rounded transition-all duration-300"></span>
+                <span class="w-full h-0.5 bg-slate-300 rounded transition-all duration-300 origin-left"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-drawer" class="fixed inset-0 top-20 bg-brand-dark/95 z-30 transition-transform duration-500 translate-x-full md:hidden flex flex-col justify-between p-6 border-t border-slate-800/80 backdrop-blur-lg">
+            <nav class="flex flex-col space-y-6 text-xl font-display font-medium pt-8">
+                <a href="#hero" class="mobile-link text-slate-200 hover:text-brand-electric transition-colors">Home</a>
+                <a href="#about" class="mobile-link text-slate-200 hover:text-brand-electric transition-colors">Our Story</a>
+                <a href="#services" class="mobile-link text-slate-200 hover:text-brand-electric transition-colors">Services</a>
+                <a href="#contact" class="mobile-link text-slate-200 hover:text-brand-electric transition-colors">Contact Us</a>
+            </nav>
+            <div class="border-t border-slate-800 pt-6 space-y-4">
+                <a href="tel:3869164898" class="flex items-center space-x-3 text-lg text-slate-200">
+                    <span class="bg-slate-800 p-3 rounded-full">
+                        <i class="fa-solid fa-phone text-brand-electric text-xl"></i>
+                    </span>
+                    <span class="font-bold">(386) 916-4898</span>
+                </a>
+                <a href="#contact" class="mobile-link block w-full text-center bg-brand-electric text-brand-dark font-bold py-3.5 rounded-xl uppercase tracking-wider text-sm">
+                    Request an Estimate
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section: Hero -->
+        <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
+            <!-- Background Radial Glow -->
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,210,255,0.07)_0%,transparent_70%)] pointer-events-none"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center py-12">
+                <!-- Hero Left: Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center space-x-2 bg-brand-card border border-slate-800 px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-brand-electric">
+                        <span class="w-2 h-2 rounded-full bg-brand-electric animate-pulse"></span>
+                        <span>Now Serving Palatka, FL & Surrounding Areas</span>
+                    </div>
+                    
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-none text-white">
+                        Reliable Power. <br>
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-electric to-cyan-400 electric-text-glow">Expert Service.</span>
+                    </h1>
+                    
+                    <p class="text-slate-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0">
+                        At Palatka Electric LLC, we deliver professional, safe, and modern electrical solutions backed by over a decade of hands-on experience in Putnam County.
+                    </p>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#contact" class="w-full sm:w-auto text-center bg-brand-electric hover:bg-cyan-400 text-brand-dark font-bold px-8 py-4 rounded-xl transition-all duration-300 shadow-lg shadow-brand-electric/15 hover:shadow-brand-electric/30">
+                            Book an Appointment
+                        </a>
+                        <a href="tel:3869164898" class="w-full sm:w-auto text-center bg-brand-card hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-200 font-bold px-8 py-4 rounded-xl transition-all duration-300 flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-phone text-brand-electric"></i>
+                            <span>(386) 916-4898</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Highlights -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-slate-800/80 max-w-md mx-auto lg:mx-0">
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-display font-bold text-white">10+</span>
+                            <span class="text-xs text-slate-500 uppercase font-semibold">Years Experience</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-display font-bold text-white">100%</span>
+                            <span class="text-xs text-slate-500 uppercase font-semibold">Licensed & Insured</span>
+                        </div>
+                        <div>
+                            <span class="block text-2xl sm:text-3xl font-display font-bold text-white">24/7</span>
+                            <span class="text-xs text-slate-500 uppercase font-semibold">Support Option</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right: Dynamic Concept Graphics (Replacing a standard image with modern CSS/SVG art) -->
+                <div class="lg:col-span-5 relative flex justify-center items-center">
+                    <div class="relative w-72 h-72 sm:w-96 sm:h-96 rounded-full border border-slate-800/60 flex items-center justify-center">
+                        <!-- Rotating Orbit Ring -->
+                        <div class="absolute inset-0 rounded-full border border-dashed border-brand-electric/30 animate-[spin_40s_linear_infinite]"></div>
+                        <!-- Inner Glow Ring -->
+                        <div class="absolute w-56 h-56 rounded-full bg-brand-electric/5 filter blur-3xl"></div>
+                        
+                        <!-- Center Core Graphic -->
+                        <div class="relative w-48 h-48 rounded-2xl bg-brand-card border border-slate-800 flex flex-col items-center justify-center p-6 text-center shadow-2xl electric-glow">
+                            <div class="w-16 h-16 rounded-full bg-slate-900/80 flex items-center justify-center border border-brand-electric/30 mb-4 animate-bounce">
+                                <i class="fa-solid fa-plug-circle-bolt text-3xl text-brand-electric"></i>
+                            </div>
+                            <span class="font-display font-bold text-white text-lg">Palatka Electric</span>
+                            <span class="text-xs text-brand-electric uppercase tracking-widest font-semibold mt-1">Always Connected</span>
+                        </div>
+
+                        <!-- Mini Floating Cards -->
+                        <div class="absolute top-10 left-0 bg-slate-900/90 border border-slate-800 px-4 py-2.5 rounded-lg text-xs flex items-center space-x-2 shadow-lg animate-pulse">
+                            <i class="fa-solid fa-shield text-brand-amber"></i>
+                            <span class="font-semibold">Safety Certified</span>
+                        </div>
+                        <div class="absolute bottom-10 right-0 bg-slate-900/90 border border-slate-800 px-4 py-2.5 rounded-lg text-xs flex items-center space-x-2 shadow-lg animate-pulse delay-300">
+                            <i class="fa-solid fa-map-location-dot text-brand-electric"></i>
+                            <span class="font-semibold">Local Palatka Team</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Fade Line -->
+            <div class="absolute bottom-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-slate-800 to-transparent"></div>
+        </section>
+
+        <!-- Section: Our Story (Scroll-Driven Timeline Element) -->
+        <section id="about" class="py-24 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+                    <h2 class="text-xs font-semibold text-brand-electric uppercase tracking-widest font-display">Our Legacy</h2>
+                    <p class="text-3xl sm:text-4xl font-display font-bold text-white">Over a Decade of Empowering Communities</p>
+                    <p class="text-slate-400">Palatka Electric LLC was built on a foundation of integrity, reliable workmanship, and deep roots within the Putnam County community.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Left: Storytelling Narrative -->
+                    <div class="lg:col-span-6 space-y-8">
+                        <div class="reveal-element space-y-4">
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-brand-card border border-slate-800 text-brand-electric font-display font-bold text-lg p-3 rounded-xl shrink-0">
+                                    01
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-display font-bold text-white">Deep Local Roots</h3>
+                                    <p class="text-slate-400 mt-1">Based in Palatka, Florida, we understand the specific electrical challenges local homeowners and businesses face—from heavy storm preparation to updating classic historical properties.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="reveal-element delay-100 space-y-4">
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-brand-card border border-slate-800 text-brand-electric font-display font-bold text-lg p-3 rounded-xl shrink-0">
+                                    02
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-display font-bold text-white">10+ Years of Mastery</h3>
+                                    <p class="text-slate-400 mt-1">Over ten years of technical evolution in commercial, industrial, and residential sectors ensures that every job is done correctly—meeting modern safety code requirements.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="reveal-element delay-200 space-y-4">
+                            <div class="flex items-start space-x-4">
+                                <div class="bg-brand-card border border-slate-800 text-brand-electric font-display font-bold text-lg p-3 rounded-xl shrink-0">
+                                    03
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-display font-bold text-white">Commitment to Safety</h3>
+                                    <p class="text-slate-400 mt-1">Electricity is the heart of your home. We approach every repair, panel upgrade, and system installation with meticulous attention to safety and local Florida guidelines.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Modern Visual Experience Stat -->
+                    <div class="lg:col-span-6 reveal-element delay-300">
+                        <div class="relative bg-gradient-to-br from-brand-card to-brand-dark border border-slate-800 p-8 sm:p-12 rounded-3xl overflow-hidden shadow-2xl">
+                            <!-- Tech backdrop lines -->
+                            <div class="absolute inset-0 opacity-5 bg-[linear-gradient(to_right,#808080_1px,transparent_1px),linear-gradient(to_bottom,#808080_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+                            
+                            <div class="relative z-10 space-y-6">
+                                <span class="text-6xl sm:text-8xl font-display font-extrabold text-brand-electric block tracking-tighter">10+</span>
+                                <h4 class="text-2xl font-display font-bold text-white">Years in the Electrical Field</h4>
+                                <p class="text-slate-400">
+                                    We have worked across residential neighborhoods, commercial storefronts, and specialized light industrial systems. No project is too small, and no system is too complex for our qualified crew.
+                                </p>
+                                <div class="pt-4 flex flex-wrap gap-3">
+                                    <span class="bg-slate-800/80 px-4 py-1.5 rounded-full text-xs font-semibold text-slate-300">Licensed Contractor</span>
+                                    <span class="bg-slate-800/80 px-4 py-1.5 rounded-full text-xs font-semibold text-slate-300">Insured</span>
+                                    <span class="bg-slate-800/80 px-4 py-1.5 rounded-full text-xs font-semibold text-slate-300">Local Putnam Resident</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section: Services -->
+        <section id="services" class="py-24 bg-gradient-to-b from-brand-dark via-slate-900 to-brand-dark relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-4">
+                    <div class="max-w-xl space-y-4">
+                        <h2 class="text-xs font-semibold text-brand-electric uppercase tracking-widest font-display">Expertise</h2>
+                        <p class="text-3xl sm:text-4xl font-display font-bold text-white">Full-Service Electrical Solutions</p>
+                    </div>
+                    <div>
+                        <p class="text-slate-400 max-w-md">Our team handles everything from standard maintenance to complex custom upgrades. Select a service to get started.</p>
+                    </div>
+                </div>
+
+                <!-- Services Grid with revealing animations -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Card 1 -->
+                    <div class="reveal-element bg-brand-card border border-slate-800/80 hover:border-brand-electric/50 p-8 rounded-2xl transition-all duration-300 group hover:-translate-y-1 flex flex-col justify-between min-h-[320px]">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center text-brand-electric border border-slate-800 group-hover:bg-brand-electric group-hover:text-brand-dark transition-all duration-300">
+                                <i class="fa-solid fa-house-laptop text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-display font-bold text-white group-hover:text-brand-electric transition-colors">Residential Services</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">Complete residential care including wiring, smart home installations, panel upgrades, lighting installations, troubleshooting, and custom renovations.</p>
+                        </div>
+                        <a href="#contact" class="inline-flex items-center space-x-2 text-xs font-semibold text-brand-electric uppercase tracking-wider pt-6 group-hover:underline">
+                            <span>Request Quote</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="reveal-element delay-100 bg-brand-card border border-slate-800/80 hover:border-brand-electric/50 p-8 rounded-2xl transition-all duration-300 group hover:-translate-y-1 flex flex-col justify-between min-h-[320px]">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center text-brand-electric border border-slate-800 group-hover:bg-brand-electric group-hover:text-brand-dark transition-all duration-300">
+                                <i class="fa-solid fa-building-user text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-display font-bold text-white group-hover:text-brand-electric transition-colors">Commercial Contracting</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">Providing local Putnam businesses with code compliance upgrades, dedicated commercial circuitry, lighting designs, security systems, and preventative maintenance.</p>
+                        </div>
+                        <a href="#contact" class="inline-flex items-center space-x-2 text-xs font-semibold text-brand-electric uppercase tracking-wider pt-6 group-hover:underline">
+                            <span>Request Quote</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="reveal-element delay-200 bg-brand-card border border-slate-800/80 hover:border-brand-electric/50 p-8 rounded-2xl transition-all duration-300 group hover:-translate-y-1 flex flex-col justify-between min-h-[320px]">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-xl bg-slate-900 flex items-center justify-center text-brand-electric border border-slate-800 group-hover:bg-brand-electric group-hover:text-brand-dark transition-all duration-300">
+                                <i class="fa-solid fa-bolt-lightning text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-display font-bold text-white group-hover:text-brand-electric transition-colors">Emergency Services</h3>
+                            <p class="text-slate-400 text-sm leading-relaxed">Experiencing sudden power loss or potential hazards? Get fast troubleshooting, storm response, and safe restoration services when you need them most.</p>
+                        </div>
+                        <a href="tel:3869164898" class="inline-flex items-center space-x-2 text-xs font-semibold text-brand-amber uppercase tracking-wider pt-6">
+                            <span>Call (386) 916-4898</span>
+                            <i class="fa-solid fa-phone"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Process Highlight (Scroll Story continuation) -->
+                <div class="mt-20 pt-16 border-t border-slate-800">
+                    <div class="max-w-3xl mx-auto text-center mb-12">
+                        <h3 class="text-2xl font-display font-bold text-white">How We Power Your Project</h3>
+                        <p class="text-slate-400 text-sm mt-2">A simple, transparent timeline from your initial message to a successful power-up.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                        <div class="relative text-center space-y-3">
+                            <div class="w-10 h-10 rounded-full bg-slate-800 border border-brand-electric text-brand-electric font-bold font-display flex items-center justify-center mx-auto mb-2">1</div>
+                            <h4 class="font-bold text-white text-base">Inquire</h4>
+                            <p class="text-xs text-slate-400 px-4">Contact us via phone or fill out our online request form to share details.</p>
+                        </div>
+                        <div class="relative text-center space-y-3">
+                            <div class="w-10 h-10 rounded-full bg-slate-800 border border-brand-electric text-brand-electric font-bold font-display flex items-center justify-center mx-auto mb-2">2</div>
+                            <h4 class="font-bold text-white text-base">Assessment</h4>
+                            <p class="text-xs text-slate-400 px-4">We review your project requirements and provide a fair, clear estimate.</p>
+                        </div>
+                        <div class="relative text-center space-y-3">
+                            <div class="w-10 h-10 rounded-full bg-slate-800 border border-brand-electric text-brand-electric font-bold font-display flex items-center justify-center mx-auto mb-2">3</div>
+                            <h4 class="font-bold text-white text-base">Expert Work</h4>
+                            <p class="text-xs text-slate-400 px-4">Our seasoned technicians perform your installation safely and efficiently.</p>
+                        </div>
+                        <div class="relative text-center space-y-3">
+                            <div class="w-10 h-10 rounded-full bg-slate-800 border border-brand-electric text-brand-electric font-bold font-display flex items-center justify-center mx-auto mb-2">4</div>
+                            <h4 class="font-bold text-white text-base">Final Sign-off</h4>
+                            <p class="text-xs text-slate-400 px-4">We test the circuits, ensure compliance, and walk you through the system.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section: Contact Us -->
+        <section id="contact" class="py-24 relative overflow-hidden">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom,rgba(0,210,255,0.05)_0%,transparent_60%)] pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                    
+                    <!-- Contact Column Left: Info -->
+                    <div class="lg:col-span-5 space-y-8">
+                        <div class="space-y-4">
+                            <h2 class="text-xs font-semibold text-brand-electric uppercase tracking-widest font-display">Get in Touch</h2>
+                            <p class="text-3xl sm:text-4xl font-display font-bold text-white">Ready to Start Your Project?</p>
+                            <p class="text-slate-400">Let us know how we can assist you. Whether you need an estimate or have an urgent electrical concern, our team is standing by.</p>
+                        </div>
+
+                        <div class="space-y-4 pt-4">
+                            <!-- Phone -->
+                            <a href="tel:3869164898" class="flex items-center space-x-4 bg-brand-card/55 border border-slate-800 p-4 rounded-xl hover:border-brand-electric/40 transition-all">
+                                <div class="w-12 h-12 rounded-lg bg-slate-900 flex items-center justify-center text-brand-electric">
+                                    <i class="fa-solid fa-phone text-xl"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs uppercase tracking-wider text-slate-500 font-semibold">Call or Text</span>
+                                    <span class="text-white font-bold text-lg">(386) 916-4898</span>
+                                </div>
+                            </a>
+
+                            <!-- Location -->
+                            <div class="flex items-center space-x-4 bg-brand-card/55 border border-slate-800 p-4 rounded-xl">
+                                <div class="w-12 h-12 rounded-lg bg-slate-900 flex items-center justify-center text-brand-electric">
+                                    <i class="fa-solid fa-map-location text-xl"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-xs uppercase tracking-wider text-slate-500 font-semibold">Service Area</span>
+                                    <span class="text-white font-bold">Palatka, Florida & Putnam County</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Local commitment quote -->
+                        <div class="p-6 border-l-2 border-brand-electric bg-brand-card/30 rounded-r-xl">
+                            <p class="text-xs text-slate-400 italic">"Our promise is simple: to provide robust, safe, and modern craftsmanship that stands the test of time. We treat your property like our own."</p>
+                            <span class="block text-xs font-bold text-white mt-2 uppercase tracking-wide">— Palatka Electric LLC Crew</span>
+                        </div>
+                    </div>
+
+                    <!-- Contact Column Right: Interactive Sleek Form -->
+                    <div class="lg:col-span-7 bg-brand-card border border-slate-800 p-6 sm:p-10 rounded-3xl shadow-2xl relative">
+                        <h3 class="text-2xl font-display font-bold text-white mb-6">Send an Estimate Request</h3>
+                        
+                        <form id="estimate-form" class="space-y-6" onsubmit="handleFormSubmit(event)">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label for="name" class="block text-xs font-bold uppercase tracking-wider text-slate-300">Your Name</label>
+                                    <input type="text" id="name" required class="w-full bg-slate-900/60 border border-slate-800 focus:border-brand-electric rounded-xl px-4 py-3 text-white outline-none transition-all" placeholder="John Doe">
+                                </div>
+                                <div class="space-y-2">
+                                    <label for="phone" class="block text-xs font-bold uppercase tracking-wider text-slate-300">Phone Number</label>
+                                    <input type="tel" id="phone" required class="w-full bg-slate-900/60 border border-slate-800 focus:border-brand-electric rounded-xl px-4 py-3 text-white outline-none transition-all" placeholder="(386) 916-4898">
+                                </div>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label for="email" class="block text-xs font-bold uppercase tracking-wider text-slate-300">Email Address</label>
+                                <input type="email" id="email" required class="w-full bg-slate-900/60 border border-slate-800 focus:border-brand-electric rounded-xl px-4 py-3 text-white outline-none transition-all" placeholder="johndoe@example.com">
+                            </div>
+
+                            <div class="space-y-2">
+                                <label for="service-type" class="block text-xs font-bold uppercase tracking-wider text-slate-300">Service Required</label>
+                                <select id="service-type" class="w-full bg-slate-900/60 border border-slate-800 focus:border-brand-electric rounded-xl px-4 py-3 text-white outline-none transition-all">
+                                    <option value="residential" class="bg-brand-card">Residential Services</option>
+                                    <option value="commercial" class="bg-brand-card">Commercial Services</option>
+                                    <option value="emergency" class="bg-brand-card">Emergency Electrical Work</option>
+                                    <option value="other" class="bg-brand-card">Other / Inquiries</option>
+                                </select>
+                            </div>
+
+                            <div class="space-y-2">
+                                <label for="message" class="block text-xs font-bold uppercase tracking-wider text-slate-300">Project Description</label>
+                                <textarea id="message" rows="4" required class="w-full bg-slate-900/60 border border-slate-800 focus:border-brand-electric rounded-xl px-4 py-3 text-white outline-none transition-all" placeholder="How can Palatka Electric help? Please explain details."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-brand-electric hover:bg-cyan-400 text-brand-dark font-bold py-4 rounded-xl transition-all duration-300 shadow-lg shadow-brand-electric/10 hover:shadow-brand-electric/25">
+                                Submit Request <i class="fa-solid fa-paper-plane ml-2"></i>
+                            </button>
+                        </form>
+
+                        <!-- Form Feedback Modal/Card -->
+                        <div id="form-success" class="hidden absolute inset-0 bg-brand-card rounded-3xl flex flex-col items-center justify-center p-8 text-center z-10">
+                            <div class="w-16 h-16 rounded-full bg-brand-electric/10 text-brand-electric flex items-center justify-center mb-6">
+                                <i class="fa-solid fa-check text-3xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-display font-bold text-white mb-2">Message Received</h3>
+                            <p class="text-slate-400 max-w-sm mb-6">Thank you for reaching out to Palatka Electric LLC. We will review your project details and respond shortly.</p>
+                            <button onclick="resetForm()" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold py-2 px-6 rounded-lg transition-colors">
+                                Send another message
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark border-t border-slate-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 rounded bg-gradient-to-br from-brand-electric to-blue-600 flex items-center justify-center">
+                    <i class="fa-solid fa-bolt text-brand-dark text-base"></i>
+                </div>
+                <span class="font-display font-bold text-white text-base">Palatka Electric LLC</span>
+            </div>
+            
+            <p class="text-xs text-slate-500 text-center md:text-right">
+                © <span id="year"></span> Palatka Electric LLC. All rights reserved. | Serving Palatka, FL & Putnam County.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Set dynamic year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Responsive Hamburger Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isOpened = mobileDrawer.classList.toggle('translate-x-full');
+            // Toggle menu transitions
+            const spans = mobileMenuBtn.querySelectorAll('span');
+            if (!isOpened) {
+                spans[0].style.transform = 'rotate(45deg) translate(2px, 0px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(2px, -1px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        });
+
+        // Close Mobile Menu on Link Click
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileDrawer.classList.add('translate-x-full');
+                const spans = mobileMenuBtn.querySelectorAll('span');
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            });
+        });
+
+        // Scroll storytelling animations using Intersection Observer
+        const revealElements = document.querySelectorAll('.reveal-element');
+        const observerOptions = {
+            root: null,
+            threshold: 0.1, // Element is animated when 10% visible on mobile/desktop
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                    observer.unobserve(entry.target); // Animates once
+                }
+            });
+        }, observerOptions);
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Scroll Progress Bar and Dot Navigation Highlight
+        const sections = document.querySelectorAll('section');
+        const progressDots = document.querySelectorAll('.progress-dot');
+        const progressBar = document.getElementById('scroll-progress-bar');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const scrollPercentage = (scrollTop / docHeight) * 100;
+            
+            // Update continuous scroll bar
+            if(progressBar) {
+                progressBar.style.height = `${scrollPercentage}%`;
+            }
+
+            // Update active section dots
+            let currentSectionId = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollTop >= (sectionTop - sectionHeight / 3)) {
+                    currentSectionId = section.getAttribute('id');
+                }
+            });
+
+            progressDots.forEach(dot => {
+                if (dot.getAttribute('data-target') === currentSectionId) {
+                    dot.classList.add('bg-brand-electric', 'w-3', 'h-3');
+                    dot.classList.remove('bg-slate-700', 'w-2', 'h-2');
+                } else {
+                    dot.classList.add('bg-slate-700', 'w-2', 'h-2');
+                    dot.classList.remove('bg-brand-electric', 'w-3', 'h-3');
+                }
+            });
+        });
+
+        // Handle Interactive Contact Form submission simulation
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            // Perform basic simulated post-submission animation 
+            const formSuccessElement = document.getElementById('form-success');
+            formSuccessElement.classList.remove('hidden');
+        }
+
+        // Reset the Contact Form after simulation submission
+        function resetForm() {
+            const formSuccessElement = document.getElementById('form-success');
+            const form = document.getElementById('estimate-form');
+            form.reset();
+            formSuccessElement.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
